@@ -1,0 +1,76 @@
+services:
+
+  mongo:
+    image: mongo:8.0.9
+    container_name: cert-mongo
+    ports:
+      - '27017'
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  blindfold:
+    build: ./blindfold-encryptor
+    container_name: blindfold
+    ports:
+      - "5000"
+    env_file: .env
+    volumes:
+      - ./blindfold-encryptor/certs/api-client.p12:/app/api-client.p12
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: backend
+    restart: unless-stopped
+    ports:
+      - '3000'
+    env_file: .env
+    depends_on:
+      - mongo
+      - blindfold
+
+  backend-worker:
+    build: ./backend-worker
+    container_name: backend-worker
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - backend
+
+  backend-worker-renew:
+    build: ./backend-renew
+    container_name: backend-worker-renew
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - backend
+
+  frontend:
+    build: ./frontend
+    environment:
+      - NODE_ENV=production
+    container_name: frontend
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    ports:
+      - "3000"
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:1.27.5
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./middleware/api.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - blindfold
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

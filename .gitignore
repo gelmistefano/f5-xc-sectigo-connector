@@ -1,0 +1,11 @@
+package-lock.json
+*.log
+.env
+.DS_Store
+.vscode
+node_modules
+.env
+build
+dist
+__pycache__
+*/certs/**
