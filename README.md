@@ -339,7 +339,8 @@ cp ~/<your-f5-xc-cert.p12 ./blindfold-encryptor/certs/api-client.p12
 6. Start the services:
 
 ```bash
-docker compose up --build -d
+docker compose build
+docker compose up -d
 ```
 
 ## 🔗 API Overview
@@ -370,6 +371,14 @@ Upload certificate to F5 Distributed Cloud (status: issued)
 
 - `PATCH /api/v2/certificates/<id>/renew`
 Trigger certificate renewal process (status: accepted)
+
+## 📸 Screenshots
+![Frontend Screenshot](./images/dashboard.png)
+
+This is a simple frontend dashboard to manage certificates.
+In this example, there is some sample content displayed on the dashboard with different states (e.g., pending, issued, error).
+
+It is optional and can be disabled by not starting the `frontend` service in the Docker Compose file.
 
 
 ## 📄 License
