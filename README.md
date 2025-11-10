@@ -388,3 +388,6 @@ For more details, see the [LICENSE](LICENSE) file.
 ## 🙌 Contributing
 Contributions and bug reports are welcome!
 If you have suggestions for improvements or find issues, please open an issue or submit a pull request.
+
+## Disclaimer
+This repo is not official supported or associated with F5.
